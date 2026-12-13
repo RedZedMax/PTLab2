@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Магазин Алкоголя</title>
+</head>
+<body>
+    <h1>Магазин алкогольной продукции</h1>
+    <a href="{% url 'cart_view' %}">Перейти в корзину</a>
+    <hr>
+    <ul>
+        {% for product in products %}
+            <li>
+                <strong>{{ product.name }}</strong> - {{ product.price }} руб.
+                <a href="{% url 'add_to_cart' product.id %}">[Добавить в корзину]</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

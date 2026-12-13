@@ -1,8 +1,11 @@
+
 from django.urls import path
 
 from . import views
 
 urlpatterns = [
-    path('', views.index, name='index'),
+    path('', views.product_list, name='product_list'), 
+    path('add/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
+    path('cart/', views.cart_view, name='cart_view'),
     path('buy/<int:product_id>/', views.PurchaseCreate.as_view(), name='buy'),
 ]
